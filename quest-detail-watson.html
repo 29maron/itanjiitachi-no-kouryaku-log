@@ -127,12 +127,21 @@
                     </div>
                 </div>
 
-                <div class="quest-action text-center">
+                <div class="quest-action text-center" data-quest="watson">
                     <hr class="ornament-line">
                     <h3>このクエストから得た武器を装備する</h3>
                     <p>「孤独な実務家であることをやめ、ビジョンのためにデータを繋ぎ、仲間と議論する」<br>あなたの今の仕事で、誰のデータや知見を「繋ぎ合わせ」ることができますか？</p>
-                    <a href="#" class="btn-primary">自分の冒険の書（X）にログを残す</a>
+                    <textarea class="quest-answer-input" placeholder="あなたの答えをここに書いてください…" rows="4"></textarea>
+                    <button class="btn-primary quest-clear-btn">⚔️ クエストクリア！</button>
+                    <div class="quest-clear-stamp" style="display:none;">
+                        <span class="clear-stamp-text">QUEST<br>CLEAR</span>
+                    </div>
+                    <p class="quest-cleared-msg" style="display:none;">このクエストはクリア済みです。回答はいつでも編集できます。</p>
                 </div>
+                </div>
+
+                <!-- 関連コンテンツ（resources-data.js から自動レンダリング） -->
+                <div class="resources-section" data-person="watson"></div>
 
             </article>
         </div>
@@ -143,8 +152,9 @@
         <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
     </footer>
 
-    <!-- JS読み込み -->
+    <script src="resources-data.js"></script>
     <script src="script.js"></script>
+    <script src="quest-clear.js"></script>
 </body>
 
 </html>

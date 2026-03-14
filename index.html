@@ -25,6 +25,14 @@
                 <ul>
                     <li><a href="#concept">About</a></li>
                     <li><a href="#quests">Quest Board</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#quests" class="nav-dropdown-toggle">Heroes ▾</a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="quest-detail-mendel.html">グレゴール・メンデル</a></li>
+                            <li><a href="quest-detail-watson.html">ジェームズ・ワトソン</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="quotes.html">Quotes</a></li>
                     <li><a href="#guild">Guild</a></li>
                 </ul>
             </nav>
@@ -72,7 +80,7 @@
 
             <div class="quest-grid">
                 <!-- クエスト 1 -->
-                <article class="quest-card fade-in">
+                <article class="quest-card fade-in" data-quest="mendel">
                     <div class="quest-header">
                         <span class="quest-rank rank-s">Rank: S</span>
                         <span class="quest-category">サイエンス</span>
@@ -88,7 +96,7 @@
                 </article>
 
                 <!-- クエスト 2 -->
-                <article class="quest-card fade-in" style="animation-delay: 0.2s;">
+                <article class="quest-card fade-in" data-quest="watson" style="animation-delay: 0.2s;">
                     <div class="quest-header">
                         <span class="quest-rank rank-s">Rank: S</span>
                         <span class="quest-category">サイエンス × アントレプレナー</span>
@@ -137,8 +145,8 @@
         <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
     </footer>
 
-    <!-- JS読み込み -->
     <script src="script.js"></script>
+    <script src="quest-clear.js"></script>
 </body>
 
 </html>

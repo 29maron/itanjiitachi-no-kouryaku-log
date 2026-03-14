@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名言アーカイブ | 異端児たちの攻略ログ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="detail-page">
+
+    <!-- ヘッダー -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">異端児たちの攻略ログ</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html#concept">About</a></li>
+                    <li><a href="index.html#quests">Quest Board</a></li>
+                    <li class="nav-dropdown">
+                        <a href="index.html#quests" class="nav-dropdown-toggle">Heroes ▾</a>
+                        <ul class="nav-dropdown-menu">
+                            <li><a href="quest-detail-mendel.html">グレゴール・メンデル</a></li>
+                            <li><a href="quest-detail-watson.html">ジェームズ・ワトソン</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="quotes.html" class="nav-active">Quotes</a></li>
+                    <li><a href="index.html#guild">Guild</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヒーロー -->
+    <section class="quotes-hero">
+        <div class="hero-overlay"></div>
+        <div class="container relative z-10 p-y-main">
+            <h1 class="quest-title fade-in-up">📜 Quotes Archive</h1>
+            <p class="quest-meta fade-in-up" style="animation-delay:0.2s;">
+                異端児たちが遺した言葉。検索して、お気に入りを保存せよ。
+            </p>
+        </div>
+    </section>
+
+    <!-- 検索＆フィルター -->
+    <section class="quotes-search-area">
+        <div class="container container-narrow">
+
+            <div class="quotes-controls">
+                <input
+                    type="text"
+                    id="quotes-search"
+                    class="quotes-search-input"
+                    placeholder="キーワードで検索（例：データ、想像力、実験…）"
+                    autocomplete="off"
+                >
+                <div class="quotes-person-filters" id="quotes-person-filters">
+                    <!-- JSで生成 -->
+                </div>
+                <label class="quotes-fav-toggle">
+                    <input type="checkbox" id="fav-only"> ⭐ お気に入りのみ表示
+                </label>
+            </div>
+
+            <p class="quotes-count" id="quotes-count"></p>
+
+            <div class="quotes-grid" id="quotes-grid">
+                <!-- JSで生成 -->
+            </div>
+
+            <p class="quotes-empty" id="quotes-empty" style="display:none;">
+                該当する名言が見つかりませんでした。
+            </p>
+
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
+    </footer>
+
+    <script src="quotes-data.js"></script>
+    <script src="quotes.js"></script>
+</body>
+
+</html>
