@@ -1,0 +1,689 @@
+/* --- 変数定義 (Design Tokens) --- */
+:root {
+    /* レトロ・手書きRPG風カラースキーム */
+    --clr-bg-parchment: #f4ecd8;
+    /* 羊皮紙のようなオフホワイト */
+    --clr-bg-dark: #1a1815;
+    /* 古いインクのような黒茶 */
+    --clr-primary: #8b2614;
+    /* 封蝋のようなクラシックレッド */
+    --clr-accent: #c49a45;
+    /* くすんだ真鍮・ゴールド */
+    --clr-text-main: #2b2521;
+    --clr-text-light: #e4dccc;
+
+    /* フォント設定 */
+    --font-heading: 'Cormorant Garamond', 'Noto Serif JP', serif;
+    --font-body: 'Noto Serif JP', serif;
+
+    /* グラスモーフィズム (レトロ調の薄い半透明) */
+    --glass-bg-light: rgba(244, 236, 216, 0.7);
+    --glass-bg-dark: rgba(26, 24, 21, 0.6);
+    --glass-border: rgba(196, 154, 69, 0.3);
+    /* ゴールドの薄いフチ */
+    --glass-blur: blur(8px);
+    --glass-shadow: 0 8px 32px 0 rgba(20, 15, 10, 0.4);
+}
+
+/* --- Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--clr-text-main);
+    background-color: var(--clr-bg-parchment);
+    line-height: 1.8;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    /* 古い紙の質感テクスチャをうっすら追加 */
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.05em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Navigation (Glassmorphism) --- */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--glass-bg-dark);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: var(--clr-accent);
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--clr-text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--clr-accent);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--clr-accent);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--clr-text-light);
+    /* メイン画像。背景固定にしてパララックス効果を出す */
+    background-image: url('assets/hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* レトロな暗がりのグラデーション */
+    background: linear-gradient(to bottom, rgba(26, 24, 21, 0.3) 0%, rgba(26, 24, 21, 0.9) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.sub-title {
+    display: block;
+    color: var(--clr-accent);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Button */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: rgba(196, 154, 69, 0.2);
+    border: 1px solid var(--clr-accent);
+    color: var(--clr-accent);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--clr-accent);
+    color: var(--clr-bg-dark);
+    box-shadow: 0 0 20px rgba(196, 154, 69, 0.6);
+    transform: translateY(-2px);
+}
+
+/* --- Concept Section --- */
+.concept {
+    padding: 6rem 0;
+    background-color: var(--clr-bg-dark);
+    color: var(--clr-text-light);
+    position: relative;
+}
+
+.concept-glass-card {
+    background: var(--glass-bg-dark);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 4rem;
+    border-radius: 8px;
+    /* 少し角丸にしてカード感 */
+    text-align: center;
+    max-width: 800px;
+    margin: -10rem auto 0;
+    /* ヒーロー画像に少し食い込ませる */
+    position: relative;
+    z-index: 10;
+}
+
+.concept-glass-card h2 {
+    color: var(--clr-accent);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.concept-glass-card p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #ccc;
+}
+
+/* --- Animations --- */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1.2s ease forwards 0.5s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Quest Board Section --- */
+.quest-board {
+    padding: 6rem 0;
+    background-color: var(--clr-bg-parchment);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--clr-primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 4rem;
+    color: var(--clr-text-main);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.quest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.quest-card {
+    background-color: rgba(255, 255, 255, 0.4);
+    /* 羊皮紙の上の少し明るい紙 */
+    border: 1px solid rgba(139, 38, 20, 0.2);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    box-shadow: 2px 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.quest-card::before {
+    /* カードの左端に本の栞のようなアクセント */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background-color: var(--clr-primary);
+    opacity: 0.7;
+    transition: width 0.3s ease;
+}
+
+.quest-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.quest-card:hover::before {
+    width: 6px;
+}
+
+.quest-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.quest-rank {
+    letter-spacing: 0.1em;
+}
+
+.rank-s {
+    color: #d32f2f;
+}
+
+.rank-a {
+    color: #f57c00;
+}
+
+.rank-b {
+    color: #1976d2;
+}
+
+.quest-category {
+    background-color: var(--clr-bg-dark);
+    color: var(--clr-text-light);
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.quest-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--clr-text-main);
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.quest-card:hover h3 {
+    color: var(--clr-primary);
+}
+
+.quest-excerpt {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 2.5rem;
+}
+
+.quest-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed rgba(0, 0, 0, 0.2);
+    padding-top: 1rem;
+}
+
+.reward {
+    font-family: var(--font-heading);
+    color: var(--clr-accent);
+    font-weight: 600;
+}
+
+.btn-quest {
+    font-size: 0.9rem;
+    color: var(--clr-primary);
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.btn-quest:hover {
+    color: var(--clr-bg-dark);
+}
+
+/* --- Guild Invite Section --- */
+.guild-invite {
+    padding: 6rem 0;
+    background-color: var(--clr-bg-dark);
+    color: var(--clr-text-light);
+    text-align: center;
+    border-top: 4px solid var(--clr-accent);
+}
+
+.guild-invite h2 {
+    font-size: 2.5rem;
+    color: var(--clr-accent);
+    margin-bottom: 1.5rem;
+}
+
+.guild-invite p {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #111;
+    color: #666;
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+}
+
+/* --- Quest Detail Page Styles --- */
+.detail-page .glass-nav {
+    background: rgba(26, 24, 21, 0.9);
+}
+
+.quest-detail-hero {
+    position: relative;
+    padding-top: 150px;
+    padding-bottom: 80px;
+    background-image: url('assets/hero-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    color: var(--clr-text-light);
+}
+
+.quest-detail-hero .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 24, 21, 0.85);
+    /* 暗めのオーバーレイ */
+    z-index: 1;
+}
+
+.relative {
+    position: relative;
+}
+
+.z-10 {
+    z-index: 10;
+}
+
+.quest-category-badge,
+.quest-rank-badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    margin: 0 0.5rem 2rem;
+}
+
+.quest-category-badge {
+    background-color: var(--clr-bg-parchment);
+    color: var(--clr-bg-dark);
+}
+
+.quest-rank-badge {
+    border: 1px solid var(--clr-accent);
+    color: var(--clr-accent);
+}
+
+.quest-title {
+    font-size: 2.8rem;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.quest-meta {
+    font-family: var(--font-heading);
+    color: var(--clr-accent);
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.quest-content-area {
+    padding: 4rem 0 8rem;
+    background-color: var(--clr-bg-dark);
+    /* 周りは暗く */
+}
+
+.container-narrow {
+    max-width: 800px;
+}
+
+.paper-scroll {
+    background-color: var(--clr-bg-parchment);
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    padding: 5rem 4rem;
+    border-radius: 4px;
+    box-shadow: inset 0 0 50px rgba(139, 38, 20, 0.05), 0 20px 50px rgba(0, 0, 0, 0.5);
+    color: var(--clr-text-main);
+}
+
+.quest-section {
+    margin-bottom: 4rem;
+}
+
+.section-label {
+    font-size: 1.6rem;
+    color: var(--clr-primary);
+    border-bottom: 2px solid rgba(139, 38, 20, 0.2);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.section-label span {
+    font-size: 0.9rem;
+    color: #666;
+    font-family: var(--font-body);
+    font-weight: normal;
+    letter-spacing: 0.05em;
+}
+
+.quest-section p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #333;
+}
+
+.quest-section strong {
+    font-size: 1.25rem;
+    color: var(--clr-bg-dark);
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.ornament-line {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(139, 38, 20, 0.5), rgba(0, 0, 0, 0));
+    margin: 4rem 0;
+}
+
+.quest-action h3 {
+    font-size: 1.8rem;
+    color: var(--clr-primary);
+    margin-bottom: 1rem;
+}
+
+.quest-action p {
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* --- Quest Section Layout (image + text) --- */
+.p-y-main {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.quest-section-content {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.quest-section-image {
+    flex: 0 0 280px;
+}
+
+.manga-panel {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid rgba(139, 38, 20, 0.2);
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+.quest-section-text {
+    flex: 1;
+}
+
+/* --- Quest Log Meta (Chronology & Contemporaries) --- */
+.quest-log-meta {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: rgba(139, 38, 20, 0.03);
+    border: 1px solid rgba(139, 38, 20, 0.1);
+    padding: 1.5rem;
+    border-radius: 4px;
+}
+
+.quest-log-meta h4 {
+    font-family: var(--font-heading);
+    color: var(--clr-primary);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    border-bottom: 1px dashed rgba(139, 38, 20, 0.3);
+    padding-bottom: 0.3rem;
+}
+
+.quest-log-meta ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.quest-log-meta li {
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+    position: relative;
+    padding-left: 1.2rem;
+    line-height: 1.4;
+    color: #555;
+}
+
+.quest-log-meta li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--clr-accent);
+    font-size: 0.7rem;
+    top: 0.1rem;
+}
+
+.chronology li b {
+    color: var(--clr-primary);
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 680px) {
+    .quest-log-meta {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .quest-section-content {
+        flex-direction: column;
+    }
+
+    .quest-section-image {
+        flex: unset;
+        width: 100%;
+    }
+
+    .paper-scroll {
+        padding: 3rem 1.5rem;
+    }
+
+    .quest-title {
+        font-size: 2rem;
+    }
+}

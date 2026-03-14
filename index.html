@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>異端児たちの攻略ログ | AI時代のリーダーを創る</title>
+    <meta name="description" content="過去の偉人の泥沼史を通して、パターンの発見と事起こしを追体験するメディア。AI時代に生き残るリーダーのためのクエストログ。">
+    <!-- Google Fonts: ヨーロピアンアンティーク調の読みやすいフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ヘッダー（ナビゲーション） -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <h1 class="logo">異端児たちの攻略ログ</h1>
+            <nav>
+                <ul>
+                    <li><a href="#concept">About</a></li>
+                    <li><a href="#quests">Quest Board</a></li>
+                    <li><a href="#guild">Guild</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in-up">
+            <span class="sub-title">AI時代のリーダーへ</span>
+            <h2 class="main-title">正解を探すな、<br>自らパターンを見つけろ。</h2>
+            <p class="hero-description">
+                教科書から消された「泥沼」と「パターンの発見」。<br>
+                かつての偉人たちも、最初はただの迷える村人だった。<br>
+                これは、世界を変えた異端児たちの熱狂の記録。
+            </p>
+            <a href="#quests" class="btn-primary">クエストボードを見る</a>
+        </div>
+    </section>
+
+    <!-- コンセプトセクション -->
+    <section class="concept" id="concept">
+        <div class="container">
+            <div class="concept-glass-card fade-in">
+                <h2>The Manifesto</h2>
+                <p>
+                    AIがすべての「作業」を代替する時代。<br>
+                    残された人間の武器は、膨大なデータから法則（サイエンス）を見出し、<br>
+                    荒削りなビジョンで仲間を集め（アントレプレナーシップ）、<br>
+                    人生を最高のゲームとして攻略する「熱狂」にほかならない。
+                </p>
+                <p>
+                    ここで、偉大な先人たちの追体験を通して、君自身のメインクエストを定義せよ。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- クエストボード（記事一覧）セクション -->
+    <section class="quest-board" id="quests">
+        <div class="container">
+            <h2 class="section-title fade-in">Quest Board</h2>
+            <p class="section-subtitle fade-in">偉人たちのログから、パターンの発見と事業構築のスキル（EXP）を獲得せよ。</p>
+
+            <div class="quest-grid">
+                <!-- クエスト 1 -->
+                <article class="quest-card fade-in">
+                    <div class="quest-header">
+                        <span class="quest-rank rank-s">Rank: S</span>
+                        <span class="quest-category">サイエンス</span>
+                    </div>
+                    <h3>【グレゴール・メンデル】修道院の片隅で見つけた、生命のアルゴリズム（バグ）</h3>
+                    <p class="quest-excerpt">
+                        「血が絵の具のように混ざり合う」という曖昧な常識に対し、数万株のエンドウ豆の交配データから3:1という絶対的なパターンを導き出した男。データの執念とパターンの発見を学ぶ。
+                    </p>
+                    <div class="quest-footer">
+                        <span class="reward">EXP: データ観察力 +500</span>
+                        <a href="quest-detail-mendel.html" class="btn-quest">詳細（クエストを受注）</a>
+                    </div>
+                </article>
+
+                <!-- クエスト 2 -->
+                <article class="quest-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="quest-header">
+                        <span class="quest-rank rank-s">Rank: S</span>
+                        <span class="quest-category">サイエンス × アントレプレナー</span>
+                    </div>
+                    <h3>【ジェームズ・ワトソン】データを自ら出さずに、最強のパーティで生命の暗号を解く</h3>
+                    <p class="quest-excerpt">
+                        物理学者と若きポスドクの型破りなコンビが、世界中の研究者の「最高のデータ」をかき集め、DNAの二重らせん構造という完璧なモデルを組み上げた。情報統合と仮説検証の真髄。
+                    </p>
+                    <div class="quest-footer">
+                        <span class="reward">EXP: パーティ構築力 +500</span>
+                        <a href="quest-detail-watson.html" class="btn-quest">詳細（クエストを受注）</a>
+                    </div>
+                </article>
+
+                <!-- クエスト 3 -->
+                <article class="quest-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="quest-header">
+                        <span class="quest-rank rank-b">Rank: B</span>
+                        <span class="quest-category">リーダーシップ</span>
+                    </div>
+                    <h3>【スティーブ・ジョブズ】最強の武器を持っていたのにパーティを追放された日</h3>
+                    <p class="quest-excerpt">
+                        自分が作ったギルド（会社）から追い出された若きリーダー。完璧なビジョンだけでは仲間はついてこない。「人間への共感」というピースが欠けていた時代の痛恨の失敗ログ。
+                    </p>
+                    <div class="quest-footer">
+                        <span class="reward">EXP: 巻き込み力 +200</span>
+                        <a href="#" class="btn-quest">詳細（クエストを受注）</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ギルド（私塾・コミュニティ）誘導セクション -->
+    <section class="guild-invite" id="guild">
+        <div class="container fade-in">
+            <h2>冒険者たちの酒場へ</h2>
+            <p>偉人たちのログから学んだ武器を、現代の自分の「メインクエスト」にどう落とし込むか。<br>
+                共に議論し、パッチを当てて戦う仲間（リーダー候補）を待っている。</p>
+            <a href="#" class="btn-primary">ギルド（コミュニティ）に参加する</a>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JS読み込み -->
+    <script src="script.js"></script>
+</body>
+
+</html>
