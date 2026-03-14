@@ -65,16 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ── トップページのクリアバッジ表示 ──────────────────
-    document.querySelectorAll('.quest-card[data-quest]').forEach(card => {
-        if (isCleared(card.dataset.quest)) {
-            card.classList.add('is-cleared');
-            // バッジを挿入（重複防止）
-            if (!card.querySelector('.clear-badge')) {
-                const badge = document.createElement('div');
-                badge.className = 'clear-badge';
-                badge.textContent = '✓ CLEAR';
-                card.appendChild(badge);
-            }
+    document.querySelectorAll('[data-quest]').forEach(el => {
+        if (el.closest('.quest-action')) return; // 詳細ページのquest-actionはスキップ
+        if (isCleared(el.dataset.quest)) {
+            el.classList.add('is-cleared');
         }
     });
 
