@@ -687,3 +687,105 @@ footer {
         font-size: 2rem;
     }
 }
+
+/* --- Resources Section --- */
+.resources-section {
+    margin-top: 2rem;
+}
+
+.resources-heading {
+    font-size: 1.6rem;
+    color: var(--clr-primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.resources-heading span {
+    font-size: 0.9rem;
+    color: #666;
+    font-family: var(--font-body);
+    font-weight: normal;
+}
+
+.resources-lead {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+}
+
+.resource-card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(139, 38, 20, 0.15);
+    border-radius: 4px;
+    padding: 1.4rem 1.4rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.resource-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.resource-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    align-self: flex-start;
+}
+
+.badge-manga  { background: #fde8d8; color: #c05010; }
+.badge-book   { background: #dff0e8; color: #1a6640; }
+.badge-movie  { background: #e8e0f8; color: #4a2090; }
+.badge-anime  { background: #fef0d0; color: #a06010; }
+.badge-video  { background: #dce8f8; color: #1040a0; }
+
+.resource-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--clr-bg-dark);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.resource-desc {
+    font-size: 0.88rem;
+    color: #555;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.resource-link {
+    font-size: 0.85rem;
+    color: var(--clr-primary);
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s ease;
+    align-self: flex-start;
+}
+
+.resource-link:hover {
+    color: var(--clr-accent);
+}
+
+@media (max-width: 680px) {
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+}
