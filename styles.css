@@ -618,8 +618,8 @@ footer {
 .quest-log-meta {
     margin-top: 2rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
     background: rgba(139, 38, 20, 0.03);
     border: 1px solid rgba(139, 38, 20, 0.1);
     padding: 1.5rem;
