@@ -95,4 +95,37 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
+
+    // 4. クエストボードの素養フィルター
+    const skillTags = document.querySelectorAll('.skill-tag');
+    const questCards = document.querySelectorAll('.quest-card');
+
+    if (skillTags.length > 0 && questCards.length > 0) {
+        skillTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                // アクティブ状態の切り替え
+                skillTags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+
+                const selectedSkill = tag.dataset.skill;
+
+                questCards.forEach(card => {
+                    const skillsText = card.dataset.skills || "";
+                    const skills = skillsText.split(' ');
+                    
+                    if (selectedSkill === 'all' || skills.includes(selectedSkill)) {
+                        card.classList.remove('hide-card');
+                        // レイアウトのために少し遅延させて表示状態を安定させる（任意）
+                        setTimeout(() => {
+                            card.style.display = 'block';
+                            card.classList.add('visible');
+                        }, 10);
+                    } else {
+                        card.classList.add('hide-card');
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
 });
