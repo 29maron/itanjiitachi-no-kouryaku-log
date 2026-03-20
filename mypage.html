@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ | 異端児たちの攻略ログ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="detail-page">
+
+    <!-- ヘッダー -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">異端児たちの攻略ログ</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html#concept">About</a></li>
+                    <li><a href="quest-board.html">Quest Board</a></li>
+                    <li><a href="quotes.html">Quotes</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="exp-stats.html">EXP Stats</a></li>
+                    <li><a href="guild.html">Guild</a></li>
+                    <li><a href="mypage.html">My Page</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- マイページヘッダー -->
+    <section class="quest-detail-hero">
+        <div class="hero-overlay"></div>
+        <div class="container relative z-10 p-y-main">
+            <h1 class="quest-title fade-in-up">マイページ</h1>
+            <p class="quest-meta fade-in-up" style="animation-delay: 0.2s;">冒険の設定を管理する</p>
+        </div>
+    </section>
+
+    <!-- 設定エリア -->
+    <section class="quest-content-area">
+        <div class="container container-narrow">
+            <article class="paper-scroll fade-in">
+
+                <div class="quest-section">
+                    <h2 class="mypage-section-title">My Vision</h2>
+                    <p class="mypage-desc">あなたはどういう人になりたいですか？ビジョンを書くと、おすすめスキルを提案します。</p>
+
+                    <!-- 保存済みビジョン表示 -->
+                    <div id="saved-vision-display" class="saved-vision-display" style="display:none;">
+                        <p class="saved-vision-label">Your Vision</p>
+                        <p id="saved-vision-text" class="saved-vision-text"></p>
+                        <div id="saved-skill-tags" class="saved-skill-tags"></div>
+                        <button id="edit-vision-btn" class="btn-secondary">Edit</button>
+                    </div>
+
+                    <!-- 編集フォーム -->
+                    <div id="vision-form" class="vision-form">
+                        <textarea id="my-vision" class="my-vision-input" placeholder="例：テクノロジーの力で社会課題を解決する起業家になりたい&#10;例：データと科学的思考で真実を見抜けるリーダーになりたい&#10;例：既存の常識を壊して新しいビジネスモデルを作りたい" rows="4"></textarea>
+
+                        <button id="recommend-btn" class="btn-primary" style="margin-top:1rem;">おすすめスキルを表示</button>
+                    </div>
+
+                    <div id="my-skill-display" class="my-skill-display" style="display:none;">
+                        <p class="my-skill-display-title">Recommended Skills</p>
+                        <p class="my-skill-display-reason" id="recommend-reason"></p>
+                        <div id="my-skill-cards" class="my-skill-cards"></div>
+                        <div class="vision-actions">
+                            <button id="save-vision-btn" class="btn-primary btn-save">Save</button>
+                            <a href="quest-board.html" class="btn-primary btn-to-quest">Quest Board へ</a>
+                        </div>
+                        <p id="vision-saved-msg" class="vision-saved-msg" style="display:none;">保存しました</p>
+                    </div>
+                </div>
+
+                <hr class="ornament-line">
+
+                <div class="quest-section">
+                    <h2 class="mypage-section-title">クエストクリア方式</h2>
+                    <p class="mypage-desc">クエストの達成方法を選択してください。いつでも変更できます。</p>
+
+                    <div class="mode-options">
+                        <button class="mode-btn" data-mode="written">
+                            <span class="mode-icon">&#9998;</span>
+                            <span class="mode-name">記述モード</span>
+                            <span class="mode-detail">自分の言葉で、学んだ武器をどう使うか書く</span>
+                        </button>
+                        <button class="mode-btn" data-mode="quiz">
+                            <span class="mode-icon">&#10068;</span>
+                            <span class="mode-name">クイズモード</span>
+                            <span class="mode-detail">クエスト内容に関する3択クイズに回答する</span>
+                        </button>
+                    </div>
+
+                    <p class="mode-current" id="mode-current"></p>
+                </div>
+
+                <hr class="ornament-line">
+
+                <div class="quest-section">
+                    <h2 class="mypage-section-title">閲覧履歴</h2>
+                    <p class="mypage-desc">最近閲覧したクエスト（最新20件）</p>
+                    <div id="history-list" class="history-list">
+                        <p class="exp-no-data">まだクエストを閲覧していません。</p>
+                    </div>
+                </div>
+
+                <hr class="ornament-line">
+
+                <div class="quest-section">
+                    <h2 class="mypage-section-title">クリア済みクエスト</h2>
+                    <div id="cleared-list" class="cleared-list">
+                        <p class="exp-no-data">まだクリアしたクエストはありません。</p>
+                    </div>
+                </div>
+
+            </article>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const CLEAR_PREFIX = 'quest_clear_';
+            const currentEl = document.getElementById('mode-current');
+            const btns = document.querySelectorAll('.mode-btn');
+
+            // 名前マップ
+            const QUEST_NAMES = {
+                copernicus: 'コペルニクス', galileo: 'ガリレオ', kepler: 'ケプラー',
+                newton: 'ニュートン', faraday: 'ファラデー', maxwell: 'マクスウェル',
+                einstein: 'アインシュタイン', curie: 'キュリー', darwin: 'ダーウィン',
+                mendel: 'メンデル', jobs: 'ジョブズ', honda: '本田宗一郎',
+                ford: 'フォード', disney: 'ディズニー', chanel: 'シャネル',
+                edison: 'エジソン', ando: '安藤百福', tesla: 'テスラ',
+                kroc: 'レイ・クロック', ino: '伊能忠敬', wright: 'ライト兄弟',
+                watson: 'ワトソン', turing: 'チューリング', son: '孫正義',
+                musk: 'マスク', morita: '盛田昭夫', toyoda: '豊田佐吉',
+                nadella: 'ナデラ', yanai: '柳井正', feynman: 'ファインマン'
+            };
+
+            function getMode() {
+                return localStorage.getItem('quest_mode') || 'written';
+            }
+
+            function updateUI() {
+                const mode = getMode();
+                btns.forEach(b => {
+                    b.classList.toggle('active', b.dataset.mode === mode);
+                });
+                const label = mode === 'quiz' ? 'クイズモード' : '記述モード';
+                currentEl.textContent = '現在の設定: ' + label;
+            }
+
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    localStorage.setItem('quest_mode', btn.dataset.mode);
+                    updateUI();
+                });
+            });
+
+            updateUI();
+
+            // ── My Vision & おすすめスキル ──
+            const visionInput = document.getElementById('my-vision');
+            const recommendBtn = document.getElementById('recommend-btn');
+            const saveBtn = document.getElementById('save-vision-btn');
+            const savedMsg = document.getElementById('vision-saved-msg');
+            const skillDisplay = document.getElementById('my-skill-display');
+            const skillCardsEl = document.getElementById('my-skill-cards');
+            const reasonEl = document.getElementById('recommend-reason');
+            let recommendedSkills = [];
+
+            const SKILL_DESC = {
+                'サイエンスの本質': '常識を疑い、観測とデータから真理を見出す力',
+                'テクノロジーとの接続': '科学的発見を実用技術に翻訳する力',
+                '古典力学': '物体の運動法則を理解し、システムを設計する力',
+                '波動論': '波の性質を理解し、現象の本質を捉える力',
+                '電磁気学': '電気と磁気の関係を理解し、応用する力',
+                '量子力学': 'ミクロ世界の法則を理解し、新しい視点を得る力',
+                '宇宙論': '宇宙の構造と法則を俯瞰する力',
+                '基礎化学': '物質の性質と変化を理解する力',
+                '有機化学': '生命の化学的基盤を理解する力',
+                '分子細胞生物学': '生命のアルゴリズムを解読する力',
+                '環境・生態学': '生態系のパターンと進化を読み解く力',
+                '情報理論': '情報をモデル化し、仕組みで解く力',
+                'イノベーション論': '異分野を掛け合わせ、新しい価値を創る力',
+                '課題解決力': '問題を分解・構造化し、本質的に解決する力',
+                '事業創造力': 'ゼロからビジネスを設計し、スケールさせる力',
+                '財務基礎': '数字で事業を語り、レバレッジを効かせる力',
+                'ビジネスの急所': '市場の構造的な急所を見抜く力',
+                'リーダー・マインド': '常識を壊し、仲間を巻き込んで前に進む力'
+            };
+
+            // キーワード→スキルのマッピング（スコア加算方式）
+            const KEYWORD_MAP = {
+                'サイエンスの本質': ['科学', 'サイエンス', '真理', '法則', '原理', '観測', '仮説', 'データ', '実験', '研究', '常識を疑', '本質'],
+                'テクノロジーとの接続': ['技術', 'テクノロジー', 'テック', 'エンジニア', '開発', 'プロダクト', 'ものづくり', '実装', 'システム', 'AI', '人工知能', 'DX'],
+                '古典力学': ['力学', '物理', '運動', 'メカニズム', '機械', '設計'],
+                '波動論': ['波', '振動', '音', '光', '信号'],
+                '電磁気学': ['電気', '電磁', '磁気', 'エネルギー', '電力', '回路'],
+                '量子力学': ['量子', 'ミクロ', '素粒子', '不確定', '確率'],
+                '宇宙論': ['宇宙', '天文', '星', '銀河', '惑星', '相対性'],
+                '基礎化学': ['化学', '物質', '元素', '分子', '反応'],
+                '有機化学': ['有機', '合成', '材料', '素材', '薬'],
+                '分子細胞生物学': ['生物', '遺伝', 'DNA', '細胞', '生命', 'バイオ', 'ゲノム'],
+                '環境・生態学': ['環境', '生態', '自然', '進化', '持続可能', 'サステナ', 'SDGs', '生態系'],
+                '情報理論': ['情報', 'コンピュータ', 'プログラム', 'アルゴリズム', 'モデル', '計算', 'データサイエンス', '機械学習'],
+                'イノベーション論': ['イノベーション', '革新', '新しい価値', '掛け合わせ', '異分野', '変革', '創造的', '破壊的'],
+                '課題解決力': ['課題', '問題解決', '分析', '構造化', 'ロジカル', '論理', '改善', '最適化', '原因', '分解'],
+                '事業創造力': ['起業', 'ビジネス', '事業', 'スタートアップ', '経営', '会社', 'サービス', 'スケール', '創業', '立ち上げ'],
+                '財務基礎': ['財務', '会計', '投資', '資金', 'ファイナンス', '利益', '売上', '数字', 'PL', 'BS'],
+                'ビジネスの急所': ['市場', 'マーケット', '戦略', '競争', '差別化', 'ポジション', '独占', 'シェア', '勝ち筋'],
+                'リーダー・マインド': ['リーダー', 'チーム', '仲間', '組織', 'マネジメント', '経営者', '覚悟', '巻き込む', '先頭', '意思決定', 'ビジョン']
+            };
+
+            function recommendSkills(text) {
+                const scores = {};
+                for (const [skill, keywords] of Object.entries(KEYWORD_MAP)) {
+                    scores[skill] = 0;
+                    for (const kw of keywords) {
+                        if (text.includes(kw)) {
+                            scores[skill] += 1;
+                        }
+                    }
+                }
+                // スコア順にソートして上位3つ
+                const sorted = Object.entries(scores)
+                    .filter(([_, s]) => s > 0)
+                    .sort((a, b) => b[1] - a[1]);
+
+                if (sorted.length >= 3) return sorted.slice(0, 3).map(([s]) => s);
+
+                // マッチが足りない場合、ビジョンの傾向から補完
+                const result = sorted.map(([s]) => s);
+                const fallbacks = ['課題解決力', 'イノベーション論', 'リーダー・マインド', 'サイエンスの本質', '事業創造力'];
+                for (const fb of fallbacks) {
+                    if (result.length >= 3) break;
+                    if (!result.includes(fb)) result.push(fb);
+                }
+                return result.slice(0, 3);
+            }
+
+            function renderSkillCards(skills) {
+                skillDisplay.style.display = 'block';
+                skillCardsEl.innerHTML = skills.map((s, i) => {
+                    const desc = SKILL_DESC[s] || '';
+                    return '<div class="my-skill-card">' +
+                        '<span class="my-skill-num">' + (i + 1) + '</span>' +
+                        '<span class="my-skill-name">' + s + '</span>' +
+                        '<span class="my-skill-desc">' + desc + '</span>' +
+                        '</div>';
+                }).join('');
+            }
+
+            // 保存済み表示の要素
+            const savedDisplay = document.getElementById('saved-vision-display');
+            const savedText = document.getElementById('saved-vision-text');
+            const savedSkillTags = document.getElementById('saved-skill-tags');
+            const editBtn = document.getElementById('edit-vision-btn');
+            const visionForm = document.getElementById('vision-form');
+
+            function showSavedView(vision, skills) {
+                savedText.textContent = vision;
+                savedSkillTags.innerHTML = skills.map(s =>
+                    '<span class="saved-skill-tag">' + s + '</span>'
+                ).join('');
+                savedDisplay.style.display = 'block';
+                visionForm.style.display = 'none';
+                skillDisplay.style.display = 'none';
+            }
+
+            function showEditView() {
+                savedDisplay.style.display = 'none';
+                visionForm.style.display = 'block';
+            }
+
+            editBtn.addEventListener('click', showEditView);
+
+            // 保存データの復元
+            try {
+                const saved = JSON.parse(localStorage.getItem('my_vision'));
+                if (saved) {
+                    if (saved.vision) visionInput.value = saved.vision;
+                    if (saved.skills && saved.skills.length > 0) {
+                        recommendedSkills = saved.skills;
+                        // 保存済みなら表示モードで表示
+                        showSavedView(saved.vision, saved.skills);
+                    }
+                }
+            } catch {}
+
+            // おすすめ表示
+            recommendBtn.addEventListener('click', () => {
+                const text = visionInput.value.trim();
+                if (!text) {
+                    visionInput.focus();
+                    visionInput.classList.add('input-error');
+                    setTimeout(() => visionInput.classList.remove('input-error'), 800);
+                    return;
+                }
+                recommendedSkills = recommendSkills(text);
+                reasonEl.textContent = 'あなたのビジョンを分析しました。この3つのスキルがおすすめです。';
+                renderSkillCards(recommendedSkills);
+                skillDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // 保存
+            saveBtn.addEventListener('click', () => {
+                const vision = visionInput.value.trim();
+                localStorage.setItem('my_vision', JSON.stringify({
+                    vision: vision,
+                    skills: recommendedSkills
+                }));
+                savedMsg.style.display = 'block';
+                setTimeout(() => {
+                    savedMsg.style.display = 'none';
+                    showSavedView(vision, recommendedSkills);
+                }, 1200);
+            });
+
+            // 閲覧履歴
+            const historyEl = document.getElementById('history-list');
+            try {
+                const history = JSON.parse(localStorage.getItem('quest_view_history')) || [];
+                const recent = history.slice(0, 20);
+                if (recent.length > 0) {
+                    historyEl.innerHTML = recent.map(h => {
+                        const name = QUEST_NAMES[h.key] || h.key;
+                        const d = new Date(h.viewedAt);
+                        const dateStr = d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate();
+                        const timeStr = ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+                        const cleared = !!localStorage.getItem(CLEAR_PREFIX + h.key);
+                        return '<a href="quest-detail-' + h.key + '.html" class="history-item' + (cleared ? ' is-cleared' : '') + '">' +
+                            '<span class="history-name">' + (cleared ? '&#9745; ' : '') + name + '</span>' +
+                            '<span class="history-date">' + dateStr + ' ' + timeStr + '</span>' +
+                            '</a>';
+                    }).join('');
+                }
+            } catch {}
+
+            // クリア済みクエスト一覧
+            const listEl = document.getElementById('cleared-list');
+            const cleared = [];
+            for (const key of Object.keys(QUEST_NAMES)) {
+                const raw = localStorage.getItem(CLEAR_PREFIX + key);
+                if (raw) {
+                    try {
+                        const data = JSON.parse(raw);
+                        cleared.push({ key, name: QUEST_NAMES[key], date: data.clearedAt });
+                    } catch {}
+                }
+            }
+
+            if (cleared.length > 0) {
+                listEl.innerHTML = cleared.map(c => {
+                    const d = new Date(c.date);
+                    const dateStr = d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate();
+                    return `<a href="quest-detail-${c.key}.html" class="cleared-item">
+                        <span class="cleared-name">${c.name}</span>
+                        <span class="cleared-date">${dateStr} クリア</span>
+                    </a>`;
+                }).join('');
+            }
+        });
+    </script>
+</body>
+
+</html>

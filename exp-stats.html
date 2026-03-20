@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXP Stats | 異端児たちの攻略ログ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="detail-page">
+
+    <!-- ヘッダー -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">異端児たちの攻略ログ</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html#concept">About</a></li>
+                    <li><a href="quest-board.html">Quest Board</a></li>
+                    <li><a href="quotes.html">Quotes</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="exp-stats.html">EXP Stats</a></li>
+                    <li><a href="guild.html">Guild</a></li>
+                    <li><a href="mypage.html">My Page</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヒーロー -->
+    <section class="quest-detail-hero">
+        <div class="hero-overlay"></div>
+        <div class="container relative z-10 p-y-main">
+            <h1 class="quest-title fade-in-up">EXP Stats</h1>
+            <p class="quest-meta fade-in-up" style="animation-delay: 0.2s;">クリア済みクエストから獲得したEXPの集計</p>
+        </div>
+    </section>
+
+    <!-- EXP Stats 本体 -->
+    <!-- quest-board.htmlからカードデータを非表示で読み込み、exp-stats.jsで集計する -->
+    <section class="exp-stats-section" id="exp-stats">
+        <div class="container">
+            <div class="exp-stats-card fade-in">
+                <div class="exp-total-banner">
+                    <span class="exp-total-label">Total EXP</span>
+                    <span class="exp-total-value" id="exp-total-value">0</span>
+                </div>
+                <div class="exp-chart" id="exp-chart">
+                    <p class="exp-no-data">まだクエストをクリアしていません。クエスト詳細ページで回答を入力してクリアしよう！</p>
+                </div>
+                <div id="skill-analysis" class="skill-analysis" style="display:none;"></div>
+                <div id="vision-advice" class="vision-advice" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 隠しクエストカード（EXP集計用データソース） -->
+    <div style="display:none;">
+        <div class="quest-card" data-quest="copernicus"><span class="reward">EXP: サイエンスの本質 +800</span></div>
+        <div class="quest-card" data-quest="galileo"><span class="reward">EXP: サイエンスの本質 +700</span></div>
+        <div class="quest-card" data-quest="kepler"><span class="reward">EXP: サイエンスの本質 +600</span></div>
+        <div class="quest-card" data-quest="newton"><span class="reward">EXP: 古典力学 +1000</span></div>
+        <div class="quest-card" data-quest="faraday"><span class="reward">EXP: 電磁気学 +700</span></div>
+        <div class="quest-card" data-quest="maxwell"><span class="reward">EXP: テクノロジーとの接続 +600</span></div>
+        <div class="quest-card" data-quest="einstein"><span class="reward">EXP: 宇宙論 +1000</span></div>
+        <div class="quest-card" data-quest="curie"><span class="reward">EXP: 基礎化学 +800</span></div>
+        <div class="quest-card" data-quest="darwin"><span class="reward">EXP: 環境・生態学 +700</span></div>
+        <div class="quest-card" data-quest="mendel"><span class="reward">EXP: 分子細胞生物学 +500</span></div>
+        <div class="quest-card" data-quest="jobs"><span class="reward">EXP: イノベーション論 +900</span></div>
+        <div class="quest-card" data-quest="honda"><span class="reward">EXP: 事業創造力 +700</span></div>
+        <div class="quest-card" data-quest="ford"><span class="reward">EXP: 課題解決力 +800</span></div>
+        <div class="quest-card" data-quest="disney"><span class="reward">EXP: イノベーション論 +600</span></div>
+        <div class="quest-card" data-quest="chanel"><span class="reward">EXP: リーダー・マインド +600</span></div>
+        <div class="quest-card" data-quest="edison"><span class="reward">EXP: テクノロジーとの接続 +800</span></div>
+        <div class="quest-card" data-quest="ando"><span class="reward">EXP: 課題解決力 +500</span></div>
+        <div class="quest-card" data-quest="tesla"><span class="reward">EXP: 電磁気学 +700</span></div>
+        <div class="quest-card" data-quest="kroc"><span class="reward">EXP: ビジネスの急所 +500</span></div>
+        <div class="quest-card" data-quest="ino"><span class="reward">EXP: サイエンスの本質 +500</span></div>
+        <div class="quest-card" data-quest="wright"><span class="reward">EXP: 事業創造力 +600</span></div>
+        <div class="quest-card" data-quest="watson"><span class="reward">EXP: 分子細胞生物学 +500</span></div>
+        <div class="quest-card" data-quest="turing"><span class="reward">EXP: 情報理論 +900</span></div>
+        <div class="quest-card" data-quest="son"><span class="reward">EXP: イノベーション論 +600</span></div>
+        <div class="quest-card" data-quest="musk"><span class="reward">EXP: 事業創造力 +900</span></div>
+        <div class="quest-card" data-quest="morita"><span class="reward">EXP: イノベーション論 +600</span></div>
+        <div class="quest-card" data-quest="toyoda"><span class="reward">EXP: 課題解決力 +700</span></div>
+        <div class="quest-card" data-quest="nadella"><span class="reward">EXP: リーダー・マインド +800</span></div>
+        <div class="quest-card" data-quest="yanai"><span class="reward">EXP: 事業創造力 +700</span></div>
+        <div class="quest-card" data-quest="feynman"><span class="reward">EXP: サイエンスの本質 +800</span></div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="quest-clear.js"></script>
+    <script src="exp-stats.js"></script>
+</body>
+
+</html>

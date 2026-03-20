@@ -14,7 +14,14 @@ let START = 1450;
 let END   = 1970;
 let TOTAL_H = (END - START) * PX + PAD_TOP + 30;
 
-function yearToY(y) { return (y - START) * PX + PAD_TOP; }
+let reversed = localStorage.getItem('tl_reversed') === 'true';  // true = 新しい年代が上
+
+function yearToY(y) {
+    if (reversed) {
+        return (END - y) * PX + PAD_TOP;
+    }
+    return (y - START) * PX + PAD_TOP;
+}
 
 /** 重なりを避けて各人物に列番号(col)を割り当てる */
 function packColumns(persons) {
@@ -72,7 +79,8 @@ function render(activeCategories) {
         const bar = document.createElement('div');
         bar.className = 'tl-bar' + (hasPage ? ' tl-bar-link' : '');
         bar.style.left   = (AXIS_W + p.col * COL_FULL) + 'px';
-        bar.style.top    = yearToY(p.born) + 'px';
+        // 逆順のときはdiedを基準にtopを計算し、バーが下に伸びるようにする
+        bar.style.top    = (reversed ? yearToY(p.died) : yearToY(p.born)) + 'px';
         bar.style.height = barH + 'px';
         bar.style.width  = COL_W + 'px';
         bar.style.background = color;
@@ -95,6 +103,7 @@ function render(activeCategories) {
             tooltip.querySelector('.tl-tt-en').textContent = p.name;
             tooltip.querySelector('.tl-tt-years').textContent = p.born + ' – ' + p.died;
             tooltip.querySelector('.tl-tt-cat').textContent = TIMELINE_CATEGORIES[p.category].label;
+            tooltip.querySelector('.tl-tt-desc').textContent = p.desc || '';
             tooltip.querySelector('.tl-tt-hint').textContent = hasPage ? '→ クリックで詳細へ' : '';
             tooltip.style.display = 'block';
         });
@@ -136,12 +145,49 @@ document.addEventListener('DOMContentLoaded', () => {
         legend.appendChild(btn);
     });
 
+    // ── 年代順トグルボタン ────────────────────────────
+    const orderBtn = document.createElement('button');
+    orderBtn.className = 'tl-order-btn' + (reversed ? ' reversed' : '');
+    orderBtn.textContent = reversed ? '↑ 新しい順' : '↓ 古い順';
+    orderBtn.addEventListener('click', () => {
+        reversed = !reversed;
+        localStorage.setItem('tl_reversed', reversed);
+        orderBtn.textContent = reversed ? '↑ 新しい順' : '↓ 古い順';
+        orderBtn.classList.toggle('reversed', reversed);
+        render(activeCategories);
+    });
+    legend.appendChild(orderBtn);
+
     // データから年範囲を自動計算
     const allBorn = TIMELINE_PERSONS.map(p => p.born);
     const allDied = TIMELINE_PERSONS.map(p => p.died);
     START = Math.floor(Math.min(...allBorn) / 50) * 50;       // 50年刻みで切り下げ
     END   = Math.ceil(Math.max(...allDied) / 50) * 50 + 20;   // 50年刻みで切り上げ+余白
     TOTAL_H = (END - START) * PX + PAD_TOP + 30;
+
+    // ── 年代5分割ナビ ────────────────────────────────
+    const eraNav = document.getElementById('tl-era-nav');
+    const outer  = document.getElementById('tl-outer');
+    const ERA_COUNT = 5;
+    const span = END - START;
+    const step = Math.ceil(span / ERA_COUNT);
+
+    for (let i = 0; i < ERA_COUNT; i++) {
+        const eraStart = START + step * i;
+        const eraEnd   = Math.min(START + step * (i + 1), END);
+        const btn = document.createElement('button');
+        btn.className = 'tl-era-btn';
+        btn.textContent = eraStart + ' – ' + eraEnd;
+        btn.addEventListener('click', () => {
+            // canvas内の対象年の位置を算出し、ページ全体をスクロール
+            const canvas = document.getElementById('tl-canvas');
+            const targetY = yearToY(reversed ? eraEnd : eraStart);
+            const canvasRect = canvas.getBoundingClientRect();
+            const scrollTarget = window.scrollY + canvasRect.top + targetY - 20;
+            window.scrollTo({ top: scrollTarget, behavior: 'smooth' });
+        });
+        eraNav.appendChild(btn);
+    }
 
     render(activeCategories);
 });

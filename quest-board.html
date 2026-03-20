@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Board | 異端児たちの攻略ログ</title>
+    <meta name="description" content="偉人たちのクエスト一覧。スキルフィルター・検索・EXP集計で攻略を進めよう。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="detail-page">
+
+    <!-- ヘッダー -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">異端児たちの攻略ログ</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html#concept">About</a></li>
+                    <li><a href="quest-board.html">Quest Board</a></li>
+                    <li><a href="quotes.html">Quotes</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="exp-stats.html">EXP Stats</a></li>
+                    <li><a href="guild.html">Guild</a></li>
+                    <li><a href="mypage.html">My Page</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- クエストボードヘッダー -->
+    <section class="quest-detail-hero">
+        <div class="hero-overlay"></div>
+        <div class="container relative z-10 p-y-main">
+            <h1 class="quest-title fade-in-up">Quest Board</h1>
+            <p class="quest-meta fade-in-up" style="animation-delay: 0.2s;">偉人たちのログから、パターンの発見と事業構築のスキル（EXP）を獲得せよ。</p>
+        </div>
+    </section>
+
+    <!-- クエストボード（記事一覧）セクション -->
+    <section class="quest-board" id="quests">
+        <div class="container">
+
+            <!-- 素養フィルター -->
+            <div class="skill-filter-container">
+                <span class="filter-label">Skill Filter</span>
+                <div class="filter-group">
+                    <button class="skill-tag active" data-skill="all">All</button>
+                    <!-- サイエンス領域 -->
+                    <button class="skill-tag" data-skill="サイエンスの本質">サイエンスの本質</button>
+                    <button class="skill-tag" data-skill="テクノロジーとの接続">テクノロジーとの接続</button>
+                    <button class="skill-tag" data-skill="古典力学">古典力学</button>
+                    <button class="skill-tag" data-skill="波動論">波動論</button>
+                    <button class="skill-tag" data-skill="電磁気学">電磁気学</button>
+                    <button class="skill-tag" data-skill="量子力学">量子力学</button>
+                    <button class="skill-tag" data-skill="宇宙論">宇宙論</button>
+                    <button class="skill-tag" data-skill="基礎化学">基礎化学</button>
+                    <button class="skill-tag" data-skill="有機化学">有機化学</button>
+                    <button class="skill-tag" data-skill="分子細胞生物学">分子細胞生物学</button>
+                    <button class="skill-tag" data-skill="環境・生態学">環境・生態学</button>
+                    <button class="skill-tag" data-skill="情報理論">情報理論</button>
+                    <!-- アントレ領域 -->
+                    <button class="skill-tag" data-skill="イノベーション論">イノベーション論</button>
+                    <button class="skill-tag" data-skill="課題解決力">課題解決力</button>
+                    <button class="skill-tag" data-skill="事業創造力">事業創造力</button>
+                    <button class="skill-tag" data-skill="財務基礎">財務基礎</button>
+                    <button class="skill-tag" data-skill="ビジネスの急所">ビジネスの急所</button>
+                    <button class="skill-tag" data-skill="リーダー・マインド">リーダー・マインド</button>
+                </div>
+            </div>
+
+            <!-- Find Your Hero -->
+            <div class="hero-search-container">
+                <span class="filter-label">Find Your Hero</span>
+                <div class="hero-search-group">
+                    <input type="text" id="quest-search" class="quest-search-input" placeholder="名前・キーワードを入力…">
+                    <select id="quest-hero-select" class="quest-hero-select">
+                        <option value="all">-- All Heroes --</option>
+                        <option value="copernicus">コペルニクス</option>
+                        <option value="galileo">ガリレオ</option>
+                        <option value="kepler">ケプラー</option>
+                        <option value="newton">ニュートン</option>
+                        <option value="faraday">ファラデー</option>
+                        <option value="maxwell">マクスウェル</option>
+                        <option value="einstein">アインシュタイン</option>
+                        <option value="curie">キュリー</option>
+                        <option value="darwin">ダーウィン</option>
+                        <option value="mendel">メンデル</option>
+                        <option value="jobs">ジョブズ</option>
+                        <option value="honda">本田宗一郎</option>
+                        <option value="ford">フォード</option>
+                        <option value="disney">ディズニー</option>
+                        <option value="chanel">シャネル</option>
+                        <option value="edison">エジソン</option>
+                        <option value="ando">安藤百福</option>
+                        <option value="tesla">テスラ</option>
+                        <option value="kroc">レイ・クロック</option>
+                        <option value="ino">伊能忠敬</option>
+                        <option value="wright">ライト兄弟</option>
+                        <option value="watson">ワトソン</option>
+                        <option value="turing">チューリング</option>
+                        <option value="son">孫正義</option>
+                        <option value="musk">マスク</option>
+                        <option value="morita">盛田昭夫</option>
+                        <option value="toyoda">豊田佐吉</option>
+                        <option value="nadella">ナデラ</option>
+                        <option value="yanai">柳井正</option>
+                        <option value="feynman">ファインマン</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 並び替え -->
+            <div class="sort-container">
+                <span class="filter-label">Sort</span>
+                <div class="sort-group">
+                    <button class="sort-btn active" data-sort="default">Default</button>
+                    <button class="sort-btn" data-sort="exp-desc">EXP High</button>
+                    <button class="sort-btn" data-sort="exp-asc">EXP Low</button>
+                </div>
+            </div>
+
+            <div class="quest-grid">
+                <article class="quest-card fade-in" data-quest="copernicus" data-skills="サイエンスの本質 宇宙論" data-exp="800"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【コペルニクス】「地球が動いている」という最悪の異端説を証明した男</h3><p class="quest-excerpt">1400年間の天動説を、緻密な観測と数学的モデルで覆したパラダイムシフトの起点。</p><div class="quest-footer"><span class="reward">EXP: サイエンスの本質 +800</span><a href="quest-detail-copernicus.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="galileo" data-skills="サイエンスの本質 宇宙論 古典力学" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【ガリレオ】宗教という巨大ギルドに「観測データ」だけで喧嘩を売った男</h3><p class="quest-excerpt">自作の望遠鏡で木星の衛星を発見し、宗教裁判で有罪になっても「それでも地球は動く」と言い放った。</p><div class="quest-footer"><span class="reward">EXP: サイエンスの本質 +700</span><a href="quest-detail-galileo.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="kepler" data-skills="サイエンスの本質 宇宙論" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【ケプラー】師匠の膨大なデータから「真理のパターン」を力業で導き出した男</h3><p class="quest-excerpt">70回以上の仮説を棄却し、8分角の誤差を許さず「美しい円」より「醜い楕円」を選んだ執念。</p><div class="quest-footer"><span class="reward">EXP: サイエンスの本質 +600</span><a href="quest-detail-kepler.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="newton" data-skills="サイエンスの本質 古典力学 宇宙論" data-exp="1000"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【ニュートン】パンデミックの隔離中に、宇宙を支配する究極のバグを見つけた男</h3><p class="quest-excerpt">ペストで大学が閉鎖された18ヶ月間に万有引力・微積分・光学を一気に着想。</p><div class="quest-footer"><span class="reward">EXP: 古典力学 +1000</span><a href="quest-detail-newton.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="faraday" data-skills="テクノロジーとの接続 電磁気学" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【ファラデー】学歴ゼロの製本屋が「電磁気学」を創った泥沼劇</h3><p class="quest-excerpt">16,000以上の実験で電磁誘導を発見し「場」の概念を生み出した。</p><div class="quest-footer"><span class="reward">EXP: 電磁気学 +700</span><a href="quest-detail-faraday.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="maxwell" data-skills="電磁気学 テクノロジーとの接続" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【マクスウェル】ファラデーの直感を「数学の剣」に鋳造した天才</h3><p class="quest-excerpt">たった4本の方程式で電気・磁気・光を統一。現代通信技術すべての理論的基盤。</p><div class="quest-footer"><span class="reward">EXP: テクノロジーとの接続 +600</span><a href="quest-detail-maxwell.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="einstein" data-skills="量子力学 宇宙論" data-exp="1000"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【アインシュタイン】特許局の公務員が、思考実験だけで時空のバグを見つけた男</h3><p class="quest-excerpt">実験室も研究費もゼロ。ノートと鉛筆だけで相対性理論を導いた究極の思考実験力。</p><div class="quest-footer"><span class="reward">EXP: 宇宙論 +1000</span><a href="quest-detail-einstein.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="curie" data-skills="基礎化学 有機化学" data-exp="800"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【マリ・キュリー】命を削って「未知のエネルギー」を精製した女性科学者の執念</h3><p class="quest-excerpt">三重のハンデを数トンの鉱石を素手で処理する執念で粉砕。2度のノーベル賞。</p><div class="quest-footer"><span class="reward">EXP: 基礎化学 +800</span><a href="quest-detail-curie.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="darwin" data-skills="分子細胞生物学 環境・生態学" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【ダーウィン】「神の創造」という常識を、島巡りのフィールドワークで覆した男</h3><p class="quest-excerpt">5年間の航海と20年間の熟慮を経て進化論を発表。現場の一次情報がパラダイムを変えた。</p><div class="quest-footer"><span class="reward">EXP: 環境・生態学 +700</span><a href="quest-detail-darwin.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="mendel" data-skills="分子細胞生物学" data-exp="500"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス</span></div><h3>【メンデル】修道院の片隅で見つけた、生命のアルゴリズム（バグ）</h3><p class="quest-excerpt">数万株のエンドウ豆から3:1の法則を導き出し、死後「遺伝学の父」として再発見された。</p><div class="quest-footer"><span class="reward">EXP: 分子細胞生物学 +500</span><a href="quest-detail-mendel.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="jobs" data-skills="イノベーション論 事業創造力" data-exp="900"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【ジョブズ】ただの基板を「世界を変える箱」へと翻訳・再定義した編集者</h3><p class="quest-excerpt">技術を「人間のライフスタイルに翻訳」し、iPhoneで世界を変えた。</p><div class="quest-footer"><span class="reward">EXP: イノベーション論 +900</span><a href="quest-detail-jobs.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="honda" data-skills="事業創造力 リーダー・マインド" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【本田宗一郎】焼け野原から妻の自転車にエンジンを積んで世界企業を創った男</h3><p class="quest-excerpt">「まず動くものを作る」プロトタイプファーストで二輪世界一へ。</p><div class="quest-footer"><span class="reward">EXP: 事業創造力 +700</span><a href="quest-detail-honda.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="ford" data-skills="課題解決力 事業創造力" data-exp="800"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【フォード】自動車を金持ちの道楽から「移動の足場」へシステム化した男</h3><p class="quest-excerpt">移動組立ラインで生産を分解・標準化し、価格を1/3に削減。</p><div class="quest-footer"><span class="reward">EXP: 課題解決力 +800</span><a href="quest-detail-ford.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="disney" data-skills="イノベーション論 テクノロジーとの接続" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【ディズニー】ネズミの絵に「音声同期」という最新技術を掛け合わせた男</h3><p class="quest-excerpt">異分野の最新技術を物語に掛け合わせてエンタメ帝国を築いた。</p><div class="quest-footer"><span class="reward">EXP: イノベーション論 +600</span><a href="quest-detail-disney.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="chanel" data-skills="リーダー・マインド イノベーション論" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【シャネル】「常識の鎧」を壊し、女性の自由を服に込めた革命家</h3><p class="quest-excerpt">コルセットを廃止しジャージー素材で「動ける服」を創った常識破壊の物語。</p><div class="quest-footer"><span class="reward">EXP: リーダー・マインド +600</span><a href="quest-detail-chanel.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="edison" data-skills="テクノロジーとの接続 課題解決力" data-exp="800"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【エジソン】「1万通りのうまくいかない方法を発見した」究極の泥沼全肯定男</h3><p class="quest-excerpt">6000種以上のフィラメントを試し、失敗を「データ収集」と再定義。</p><div class="quest-footer"><span class="reward">EXP: テクノロジーとの接続 +800</span><a href="quest-detail-edison.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="ando" data-skills="課題解決力 リーダー・マインド" data-exp="500"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【安藤百福】48歳で無一文から、裏庭の小屋でインスタントラーメンを生んだ男</h3><p class="quest-excerpt">天ぷらの観察から着想し、年間1000億食の世界的食品を発明した遅咲きの執念。</p><div class="quest-footer"><span class="reward">EXP: 課題解決力 +500</span><a href="quest-detail-ando.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="tesla" data-skills="電磁気学 テクノロジーとの接続" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー × サイエンス</span></div><h3>【テスラ】エジソンに敗北しながら、現代電力システムの基礎を見出した天才</h3><p class="quest-excerpt">交流送電の技術的優位性を実績で証明した孤高のシステム設計者。</p><div class="quest-footer"><span class="reward">EXP: 電磁気学 +700</span><a href="quest-detail-tesla.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="kroc" data-skills="財務基礎 ビジネスの急所" data-exp="500"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー</span></div><h3>【レイ・クロック】52歳のセールスマンが他人のハンバーガー屋で世界帝国を創った男</h3><p class="quest-excerpt">マクドナルド兄弟のシステムを見抜き、フランチャイズで全世界に複製展開。</p><div class="quest-footer"><span class="reward">EXP: ビジネスの急所 +500</span><a href="quest-detail-kroc.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="ino" data-skills="サイエンスの本質 情報理論" data-exp="500"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">アントレプレナー × サイエンス</span></div><h3>【伊能忠敬】50歳を過ぎてから日本の海岸線を「歩幅」で埋め尽くした男</h3><p class="quest-excerpt">17年間・約4万kmを歩き、現代地図とほぼ一致する日本地図を完成させた。</p><div class="quest-footer"><span class="reward">EXP: サイエンスの本質 +500</span><a href="quest-detail-ino.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="wright" data-skills="テクノロジーとの接続 事業創造力" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【ライト兄弟】自転車屋が風洞実験と試行回数だけで空のバグを抜いた</h3><p class="quest-excerpt">国家予算5万ドルvs自転車屋1000ドル。人類初の動力飛行に成功。</p><div class="quest-footer"><span class="reward">EXP: 事業創造力 +600</span><a href="quest-detail-wright.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="watson" data-skills="分子細胞生物学 事業創造力" data-exp="500"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【ワトソン】データを自ら出さずに、最強のパーティで生命の暗号を解く</h3><p class="quest-excerpt">他人の最高のデータをかき集め、DNA二重らせん構造を発見。</p><div class="quest-footer"><span class="reward">EXP: 分子細胞生物学 +500</span><a href="quest-detail-watson.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="turing" data-skills="情報理論 量子力学" data-exp="900"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【チューリング】暗号機エニグマを「計算モデル化」でハックした男</h3><p class="quest-excerpt">1590京通りの組み合わせをモデル化で解決。コンピュータサイエンスとAIの父。</p><div class="quest-footer"><span class="reward">EXP: 情報理論 +900</span><a href="quest-detail-turing.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="son" data-skills="イノベーション論 財務基礎" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【孫正義】学生が「特許」というレバレッジで資金と市場を即席で創ったチート技</h3><p class="quest-excerpt">16歳で渡米、タイムマシン経営で常に「次の波」を先読みし続ける。</p><div class="quest-footer"><span class="reward">EXP: イノベーション論 +600</span><a href="quest-detail-son.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="musk" data-skills="課題解決力 事業創造力" data-exp="900"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【マスク】「ロケットが高いなら原価から分解して自分で作る」第一原理思考の体現者</h3><p class="quest-excerpt">原材料費は市場価格の2%。3回爆発しても止めず打ち上げコストを1/10に。</p><div class="quest-footer"><span class="reward">EXP: 事業創造力 +900</span><a href="quest-detail-musk.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="morita" data-skills="イノベーション論 課題解決力" data-exp="600"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【盛田昭夫】テープレコーダーを「歩きながら聴く音楽」に再定義した男</h3><p class="quest-excerpt">技術革新ゼロのウォークマン。引き算で音楽体験そのものを創造した。</p><div class="quest-footer"><span class="reward">EXP: イノベーション論 +600</span><a href="quest-detail-morita.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="toyoda" data-skills="課題解決力 事業創造力" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【豊田佐吉】「なぜ？」を5回繰り返して自動織機から世界企業を創った男</h3><p class="quest-excerpt">因果分析の5 Whysと自働化の思想を生み出し、トヨタの原点を築いた。</p><div class="quest-footer"><span class="reward">EXP: 課題解決力 +700</span><a href="quest-detail-toyoda.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="nadella" data-skills="リーダー・マインド 情報理論" data-exp="800"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【ナデラ】自社の巨大な常識を破壊し、クラウドへ全振りした再構築者</h3><p class="quest-excerpt">Windows絶対主義を捨てAzure+OpenAIに全振り。時価総額を10倍に。</p><div class="quest-footer"><span class="reward">EXP: リーダー・マインド +800</span><a href="quest-detail-nadella.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="yanai" data-skills="事業創造力 財務基礎" data-exp="700"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【柳井正】地方の紳士服店から「服を部品として売る」システムで世界を制した男</h3><p class="quest-excerpt">「アパレル＝ファッション」の定義を「インフラ」に書き換え、競争ルール自体を変えた。</p><div class="quest-footer"><span class="reward">EXP: 事業創造力 +700</span><a href="quest-detail-yanai.html" class="btn-quest">詳細</a></div></article>
+                <article class="quest-card fade-in" data-quest="feynman" data-skills="サイエンスの本質 量子力学" data-exp="800"><div class="quest-header"><span class="quest-rank rank-s">Rank: S</span><span class="quest-category">サイエンス × アントレプレナー</span></div><h3>【ファインマン】すべてを「面白がって解明する」知的好奇心の最高峰</h3><p class="quest-excerpt">金庫破り・ボンゴ演奏を愛するノーベル賞受賞者。「面白がる力」こそ創造性の源泉。</p><div class="quest-footer"><span class="reward">EXP: サイエンスの本質 +800</span><a href="quest-detail-feynman.html" class="btn-quest">詳細</a></div></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2026 AI時代の熱狂するリーダーを生きる: まぐ（Magu）. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="quest-clear.js"></script>
+</body>
+
+</html>
